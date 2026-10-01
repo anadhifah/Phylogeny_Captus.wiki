@@ -14,8 +14,9 @@ for f in 04_alignments/03_trimmed/06_informed/01_coding_NUC/03_genes/*; do
          -automated1
 done
 ```
-
-
+# IQTREE Analysis
+Build gene trees for each gene
+```bash
 for file in 04_alignments/03_trimmed/06_informed/01_coding_NUC/03_genes_trimAL/*.fna
 do
     base=$(basename "$file" .fna)
@@ -27,3 +28,4 @@ do
         -nt 4 \
         -pre "04_alignments/03_trimmed/06_informed/01_coding_NUC/iqtree_gene_output/$base"
 done
+```
