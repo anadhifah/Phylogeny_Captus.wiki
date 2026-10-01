@@ -1,21 +1,24 @@
-# Activate captus
+# Activation
+To activate captus
 ```bash
 conda activate captus
 ```
 
-Input Preparation
+# Input Preparation
 
 Generally, renaming samples is to think on how we want the names in the final phylogenetic tree. But if names are too long or subject to change, we can use codes that later can be replaced by names, but this requires some programming skills.
 
 Special characters that are safe to use in the sample name are dash (-) and underscore (_) (underscore is commonly used to replace spaces in many phylogenetic programs).
+
 Do not use spaces or other special characters (e.g. ! " # $ % & ( ) * + , . / : ; < = > ? @ ] [ \ ^ { | } ~).
 Do not use double underscore (__) as CAPTUS uses them internally.
+
 The format that is used in this pipeline:
+```bash
 Genus_speciesDNA#_R1.fastq.gz
 Genus_speciesDNA#_R2.fastq.gz
-
-
-## Cleaning the Reads
+```
+# Cleaning the Reads
 The data in usage today comes from a [published phylogeny in the Lecythidaceae](https://doi.org/10.3100/hpib.v29iss1.2024.n18) that employed both target sequencing of custom markers and genome skimming, the latter aiming to obtain chloroplast data. The data has been subsampled so it can be run in personal computers.
 
 Let’s start the analysis with cleaning the raw reads using the clean command. The clean command trims adapter sequences and low-quality bases, and filters out reads with low average quality score.
