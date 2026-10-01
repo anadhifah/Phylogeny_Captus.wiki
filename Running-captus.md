@@ -51,40 +51,15 @@ captus extract \
   -n baitset_clean_fixed.fasta \
   --threads 8
 ```
-# Fourth Step: Sequence Alignment and Paralog Filtering
-Now that we have extracted the sequences out of our assemblies CAPTUS will put them together in matrices and perform clipping and filtering. A great quality of CAPTUS is that it saves intermediate steps allowing the user to acces intermediate matrices. For example, the user can access a locus aligment beefore paralogs are filtered out, so the user can use an alternative method for paralog detection.
+# Sequence Alignment and Paralog Filtering
+Now that we have extracted the sequences out of our assemblies captus will put them together in matrices and perform clipping and filtering. Captus saves intermediate steps allowing us to access intermediate matrices. For example, we can access a locus alignment before paralogs are filtered out, so the we can use an alternative method for paralog detection.
 
-Let's run the aligment:
-
+Run the aligment:
+```bash
 captus align -e 03_extractions
-Let's look at the results
-
-
-
-[A full explanation of the output can be found here](https://edgardomortiz.github.io/captus.docs/assembly/align/output/)
-
-Let's look at the matrices that still contain paralogs. Since we provided our own targets we need to navigate to:
-
-04_alignments/03_trimmed/04_unfiltered/04_misc_DNA/02_matches_flanked
-These aligments along with captus-align_astral-pro.tsv can be used as inputs with ASTRAL-pro.
-
-Now, let's look at the aligments that paralogs filtered out, ready for phylogenetic analysis:
-
-04_alignments/03_trimmed/06_informed/04_misc_DNA/02_matches_flanked
-Captus also produces a nice report: captus-align_report.html
-
-Fifth: Phylogenetic inference:
-While most likely you might need to do some more processing to your alignents, we can inferred a concatenated phylogeny using IQ-TREE:
-
-mkdir 05_phylogeny && cd 05_phylogeny
-iqtree3 -p ../04_alignments/03_trimmed/06_informed/01_coding_NUC/02_NT -pre concat -T AUTO
--p : NEXUS/RAxML partition file or path to a directory with alignments -pre : Prefix for output files -T : Number of cores/threads to use or AUTO-detect (default: 1)
-
-Results can be opened in FIGTREE
-
-Congratulations you have completed the tutorial
-
-
+```
+## Congratulations we have sequences for downstream analysis
+Next step is [[Phylogenetic Analysis]]
 for file in 04_alignments/03_trimmed/06_informed/01_coding_NUC/03_genes_trimAL/*.fna
 do
     base=$(basename "$file" .fna)
