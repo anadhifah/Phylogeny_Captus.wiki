@@ -17,6 +17,7 @@ done
 # IQTREE Analysis
 Build gene trees for each gene
 ```bash
+mkdir -p 04_alignments/03_trimmed/06_informed/01_coding_NUC/iqtree_gene_output
 for file in 04_alignments/03_trimmed/06_informed/01_coding_NUC/03_genes_trimAL/*.fna
 do
     base=$(basename "$file" .fna)
