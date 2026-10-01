@@ -19,77 +19,39 @@ The format that is used in this pipeline:
 Genus_speciesDNA#_R1.fastq.gz
 Genus_speciesDNA#_R2.fastq.gz
 ```
-# Cleaning the Reads
-The data in usage today comes from a [published phylogeny in the Lecythidaceae](https://doi.org/10.3100/hpib.v29iss1.2024.n18) that employed both target sequencing of custom markers and genome skimming, the latter aiming to obtain chloroplast data. The data has been subsampled so it can be run in personal computers.
-
-Let’s start the analysis with cleaning the raw reads using the clean command. The clean command trims adapter sequences and low-quality bases, and filters out reads with low average quality score.
-
-Navigate inside your terminal to within the captus_workshop folder, then:
-
+# Cleaning the raw reads
+Within home directory, create a folder captus_work then set this folder as current directory
+```bash
+mkdir captus_work
+cd captus_work
+```
+Create folder 00_raw and put the raw reads (FASTQ files) into this folder.
+```bash
+mkdir 00_raw
+``` 
+then run captus clean
+```bash
 captus clean -r 00_raw
-Let's look at the output in the folder 01_clean_reads. Pay special attention to the HTML reports 01_qc_stats_before and 02_qc_stats_after
-
-Second Step: De Novo Assembly
+```
+Using the command above (without specifying the output folder), captus will produce the clean reads automatically in folder 01_cllean_reads.
+# De Novo Assembly
 Run the following command to perform de novo assembly for all the samples with default settings optimized for targeted-capture and genome skimming data.
-
+```bash
 captus assemble -r 01_clean_reads
-Let's look at the output in the newly created folder 02_assemblies
-
-
-
-Third Step: Extract Target Sequences
-A reference target file in fasta format is needed before we can do the extraction of our target. The file can contain multiple references for a single region, for example samples from multiples species from the same locus. Formatting is important so CAPTUS can interpret the file correctly. CAPTUS can interpret DNA and aminoacid sequences.
+```
+Using the command above (without specifying the output folder), captus will produce the assemblies automatically in folder 02_assemblies.
+# Extract Target Sequences
+A reference target file in fasta format is needed before extracting the target. In this study, the target file is baitset_clean_fixed.fasta. The file contain multiple references specified for a baitset. Formatting is important so captus can interpret the file correctly. 
 
 When multiple reference sequences per locus are found in the reference dataset, CAPTUS will evaluate during the extraction which of those references matches your assembly best based on similarity and total recovered length percentage.
 
-Here is an example of a reference protein dataset that has two loci (called accD and cemA) with five reference sequences each (probably coming from different taxa to expand phylogenetic coverage).
-
->AA-S46062.1-accD [cluster_size=80]
-MALQSLRGSMRSVVGKRICPLIEYAIFPPLPRIIVYASRRARMQRGNYSLIKKPKKVSTLRQYQSTKSPMYQSLQRICGVREWLNKYCMWKEVDEKDFG*
->AAZ94660.1-accD [cluster_size=17]
-MEKRWLNSMLSKGELEYRCRLSKSINSLGPIESEGSIINNMNKNIPSHSDSYNSSYSTVDDLVGIRNFVSYDTFLVRDSNSSSYSIYLDIENQIFEIDN*
->ABH88096.1-accD [cluster_size=3]
-MQKWRFNSMLLNRELEYGCEFKESLGPIENTSLNEEPKILSDIHKKINRWDDSDNSSYNSLDYLVGADNIQDFLSDKTFLVRDNKRNSYSIYLDIEKKT*
->ABW20568.1-accD [cluster_size=7]
-MQNWINNSFQAEFEQESYFGSLGENSMNPRSGGDRYPEALIIRDITGETSAIYFDITDQILENDTHQTILASPIENDLWAEKDISIDIYRYINELIFYD*
->ACU46588.1-accD [cluster_size=1]
-MAKYWFNLMLSYKMLSYNKLEHRCGLSKSMDNLNDLGHIGGNEELILNENDAKKNILGLENYNTHSINYLFDSRNIYNLIYNETFLVRNSNGYHYFVYF*
->QNK04966.1-cemA [cluster_size=1]
-MKNKKAFIPLLHITFIVFLPWWIAFLFNKGLESWVINWWNTSKSEIFLNDIQEKNILEKFIELEELLLLDEMIKEYPET*
->QNP0849-5.1-cemA [cluster_size=4]
-MTKKKAFTPIFYLSFLLFLPWWIDLLFNKCLRSWPTHWWNTRQSEMFLTTLQEKSLLEKFLELEEFLFLDKIIKKEFET*
->QNP08626.1-cemA [cluster_size=2]
-MIKNKVFTPLFYLAFIVFLPWGIYFLLNKCMGSWTTNWWTTRESEILSTNINENSLLEKFIQFEEFLLLDEIIKKDTET*
->QNQ64689.1-cemA [cluster_size=9]
-MAKNKICIPFISIVFLPWWISFLFKKDFESWVTNWWNTSKSEILLNDIQEKSILKTFIELEELFLLDEMLKEYPETRLQ*
->QPZ48083.1-cemA [cluster_size=7]
-MAKKKAFISLIYLASIVFLPWWLSFTFNKSMESWVKNCWNTGPSENFLNDIEEKIIIKKFIELEELSLFDEILKDYTQD*
-Here is an explanation of the formatting:
-
-
-
-The sequence name (any text found before the first space) can contain multiple - characters, but only the last one will become the separator.
-Any text found before the separator will be considered as sequence ID.
-Any text found after the the separator will become the locus name.
-Any text found after the first space is considered the description and this text is optional.
-If for any reason the assembly step did not work [download the assemblies from this link](https://www.dropbox.com/scl/fi/brwtk22kg91vtii9ir0p4/02_assemblies.zip?rlkey=lwfdb5jvjpfun9mmqckuheesw&dl=0)
-
+```bash
 captus extract \
-    -a 02_assemblies \
-    --nuc_refs targets/Lecy_NUC_CDS354.FNA \
-    --ptd_refs SeedPlantsPTD \
-    --mit_refs SeedPlantsMIT \
-    --dna_refs targets/Lecy_nrDNA_PTD_DNA40.fasta \
-    --cluster_leftovers \
-    --cl_min_identity 81 \
-    --cl_tmp_dir .
-Let's look at the results
-
-
-
-the FASTA files (*.faa and *.fna; highlighted in the image above) in each directory store the extracted sequences
-
-Fourth Step: Sequence Alignment and Paralog Filtering
+  -a 02_assemblies \
+  -n baitset_clean_fixed.fasta \
+  --threads 8
+```
+# Fourth Step: Sequence Alignment and Paralog Filtering
 Now that we have extracted the sequences out of our assemblies CAPTUS will put them together in matrices and perform clipping and filtering. A great quality of CAPTUS is that it saves intermediate steps allowing the user to acces intermediate matrices. For example, the user can access a locus aligment beefore paralogs are filtered out, so the user can use an alternative method for paralog detection.
 
 Let's run the aligment:
