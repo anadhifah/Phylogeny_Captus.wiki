@@ -1,4 +1,4 @@
-Activate captus
+# Activate captus
 ```bash
 conda activate captus
 ```
