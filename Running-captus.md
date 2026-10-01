@@ -10,8 +10,9 @@ Generally, renaming samples is to think on how we want the names in the final ph
 
 Special characters that are safe to use in the sample name are dash (-) and underscore (_) (underscore is commonly used to replace spaces in many phylogenetic programs).
 
-Do not use spaces or other special characters (e.g. ! " # $ % & ( ) * + , . / : ; < = > ? @ ] [ \ ^ { | } ~).
-Do not use double underscore (__) as CAPTUS uses them internally.
+Do not use spaces or other special characters (e.g. ! " # $ % & ( ) * + , . / : ; < = > ? @ ] [ \ ^ { | } ~). 
+
+Also, do not use double underscore (__) as captus uses them internally.
 
 The format that is used in this pipeline:
 ```bash
