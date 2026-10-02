@@ -34,3 +34,5 @@ Concatanate gene tree files into a single file
 ```bash
 cat 04_alignments/03_trimmed/06_informed/01_coding_NUC/iqtree_gene_output/*.treefile > 04_alignments/03_trimmed/06_informed/01_coding_NUC/all_gene_trees.tre
 ```
+
+mkdir -p 04_alignments/03_trimmed/06_informed/01_coding_NUC/astral_tree
